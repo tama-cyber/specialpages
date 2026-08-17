@@ -1,0 +1,513 @@
+/* ==========================================================================
+   1. VARIABLES & RESET BASE STYLES
+   ========================================================================== */
+:root {
+  --bg-cream: #fbf8f3;
+  --bg-accent-warm: #e3cca8;
+  --bg-terracotta: #c88d75;
+  --text-main: #2b2927;
+  --text-muted: #6e675f;
+  --brand-red: #7a0c0c;
+  --brand-red-hover: #9e1b1b;
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. HEADER & NAVIGATION
+   ========================================================================== */
+header, 
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px 20px 10px;
+  background-color: rgba(251, 248, 243, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo, 
+.nav-brand {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--brand-red);
+  text-transform: lowercase;
+  margin-bottom: 5px;
+}
+
+nav, 
+.nav-links {
+  display: flex;
+  gap: 15px;
+  margin-top: 5px;
+}
+
+nav a, 
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
+}
+
+nav a:hover, 
+.nav-links a:hover {
+  color: var(--brand-red);
+}
+
+/* ==========================================================================
+   3. BACKGROUND SECTIONS
+   ========================================================================== */
+.bg-section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  padding: 100px 20px 40px 20px;
+}
+
+/* Efek Gradasi Pudar Atas & Bawah */
+.bg-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), transparent);
+  pointer-events: none;
+}
+
+.bg-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.15), transparent);
+  pointer-events: none;
+}
+
+.section-1 { background-image: url('../images/background-1.jfif'); }
+.section-2 { background-image: url('../images/download.jfif'); }
+.section-3 { background-image: url('../images/download (2).jfif'); }
+
+/* ==========================================================================
+   4. SECTION 1 TATA LETAK (SIDE-BY-SIDE HERO)
+   ========================================================================== */
+.section-1-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.image-container {
+  width: 100%;
+}
+
+.main-photo {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.main-photo img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+.text-container {
+  text-align: left;
+}
+
+/* ==========================================================================
+   5. CARD CONTENT & TYPOGRAPHY
+   ========================================================================== */
+.content-box {
+  background: rgba(253, 250, 246, 0.94);
+  padding: 30px 24px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bg-terracotta);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  color: var(--brand-red);
+  margin-bottom: 12px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+h1 { font-size: 2.5rem; font-style: italic; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.6rem; }
+
+.section-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   6. HIGHLIGHT BUTTONS / PILLS & CONTENT SECTIONS
+   ========================================================================== */
+.pills-container {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.pill-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  margin-bottom: 15px;
+  color: var(--bg-terracotta);
+}
+
+.pills {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  background-color: #ffffff;
+  border: 1px solid #e0d7c8;
+  padding: 8px 22px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pill-btn:hover {
+  background-color: var(--bg-accent-warm);
+  border-color: var(--bg-accent-warm);
+}
+
+.content-section {
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.card-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.card-info h3 {
+  font-size: 2.2rem;
+}
+
+.card-info p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   7. GALERI MOMEN & POLAROID
+   ========================================================================== */
+.memories-block {
+  background-color: var(--bg-accent-warm);
+  padding: 60px 20px;
+  text-align: center;
+  margin-top: 60px;
+}
+
+.memories-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.memories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.memory-card {
+  background: #ffffff;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  border-radius: 6px;
+}
+
+.memory-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border-radius: 4px;
+}
+
+.memory-card h4 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+/* Grid Polaroid Alternatif */
+.photo-grid {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.polaroid {
+  background: #fff;
+  padding: 10px 10px 15px 10px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: 50%;
+  transform: rotate(-2deg);
+  transition: transform 0.3s ease;
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.polaroid span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   8. INTERACTIVE COMPONENTS (LIST, BUTTONS, THEMES)
+   ========================================================================== */
+.love-list {
+  list-style: none;
+  text-align: left;
+}
+
+.love-list li {
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-main);
+}
+
+/* Tombol Spotify */
+.spotify-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #1DB954;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 12px rgba(29, 185, 84, 0.3);
+  transition: transform 0.2s, background-color 0.2s;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.spotify-btn:hover {
+  background-color: #179b45;
+}
+
+.spotify-btn:active {
+  transform: scale(0.96);
+}
+
+/* Theme Dark Card Variant */
+.content-box.dark-theme {
+  background: rgba(43, 41, 39, 0.95);
+  color: #ffffff;
+}
+
+.content-box.dark-theme h1,
+.content-box.dark-theme h2,
+.content-box.dark-theme h3 {
+  color: #e3cca8;
+}
+
+.content-box.dark-theme p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #d1c9bf;
+  margin-bottom: 20px;
+}
+
+.love-btn {
+  background-color: var(--brand-red);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 25px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(122, 12, 12, 0.3);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.love-btn:hover {
+  background-color: var(--brand-red-hover);
+}
+
+.love-btn:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   9. FOOTER
+   ========================================================================== */
+footer {
+  text-align: center;
+  padding: 60px 20px 40px;
+  background-color: var(--bg-cream);
+}
+
+.footer-quote {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-style: italic;
+  max-width: 600px;
+  margin: 0 auto 30px;
+  color: var(--brand-red);
+}
+
+.footer-credits {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   10. MEDIA QUERIES (RESPONSIVE FOR MOBILE)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .bg-section {
+    background-attachment: scroll;
+    padding-top: 110px;
+  }
+
+  .section-1-wrapper,
+  .content-section {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .text-container {
+    text-align: center;
+  }
+
+  .main-photo img {
+    max-height: 250px;
+  }
+
+  .memories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-box {
+    max-width: 100%;
+  }
+}

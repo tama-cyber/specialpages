@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Palet Warna Utama dari Gambar */
+            --color-dark: #845F5C;
+            --color-medium: #BF938F;
+            --color-light: #F2D8D5;
+            
+            --text-dark: #2b2927;
+            --text-light: #ffffff;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Sembunyikan Scrollbar Permanen */
+        ::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+        html, body {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-light);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER / NAV (Background: #F2D8D5) --- */
+        header {
+            background-color: var(--color-light);
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--color-dark);
+            text-transform: lowercase;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: var(--color-dark);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        /* --- SECTION 1: SURPRISE (Background: #F2D8D5) --- */
+        .section-surprise {
+            background-color: var(--color-light);
+            padding: 60px 20px;
+        }
+
+        .content-section {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 50px;
+            align-items: center;
+        }
+
+        .card-image {
+            background: #ffffff;
+            padding: 12px;
+            border: 1px solid #eae2d6;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            width: 100%;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 2px;
+            object-fit: contain;
+        }
+
+        .card-info h3 {
+            font-family: var(--font-serif);
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .card-info p {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        /* --- SECTION 2: BERSYUKUR (Background: #BF938F) --- */
+        .section-bersyukur {
+            background-color: var(--color-medium);
+            padding: 80px 20px;
+            color: var(--text-light);
+        }
+
+        .hero {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            font-weight: 400;
+            line-height: 1.2;
+            font-style: italic;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .hero-text p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            max-width: 380px;
+            opacity: 0.95;
+        }
+
+        .hero-gallery {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 25px 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border: 1px solid #eae2d6;
+            max-width: 280px;
+            width: 100%;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: auto;
+            max-height: 380px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --- SECTION 3: GALERI KENANGAN (Background: #845F5C) --- */
+        .memories-block {
+            background-color: var(--color-dark);
+            padding: 80px 20px;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .memories-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .memories-block h2 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .memories-block p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .memory-card {
+            background: #ffffff;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid #eae2d6;
+            color: var(--text-dark);
+        }
+
+        .memory-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .memory-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        /* --- FOOTER (Background: #F2D8D5) --- */
+        footer {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background-color: white;
+            color: var(--color-dark);
+        }
+
+        .footer-quote {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-style: italic;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: var(--color-dark);
+        }
+
+        .footer-credits {
+            font-size: 0.8rem;
+            color: var(--color-dark);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        /* --- RESPONSIVE UNTUK LAYAR HP / TABLET --- */
+        @media (max-width: 768px) {
+            .hero, .content-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero-text p, .card-info p {
+                margin: 0 auto 15px;
+            }
+
+            .memories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="logo">Selamat datangg sayangkuu</div>
+        <nav>
+            <a href="#about">pembuka</a>
+            <a href="#bersyukur">syukur ku</a>
+            <a href="#memories">kenangan</a>
+        </nav>
+    </header>
+
+    <!-- Section 1: Surprise (Background: #F2D8D5) -->
+    <section class="section-surprise" id="about">
+        <div class="content-section">
+            <div class="card-image">
+                <img src="source/images/Cute pink Welcome banner.jfif" alt="Momen Bersama">
+            </div>
+            <div class="card-info">
+                <h3>SURPRISEE</h3>
+                <p>kamu sukaa bungaa yang aku kasihhh kann??</p>
+                <p>kamu pantas mendapatkannya sayang, setelah semua hal yang kita lakukan bersama. Aku merasa memberimu bunga adalah hal yang paling indah yang bisa kuputuskan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Bersyukur (Background: #BF938F) -->
+    <section class="section-bersyukur" id="bersyukur">
+        <div class="hero">
+            <div class="hero-text">
+                <h1>syukur ku atas kehadiranmu</h1>
+                <p>alam semesta sangatlah luas, berjuta juta manusia hidup dengan beragam sikapnya. tetapi kita bisa bertemu sebagai dua insan yang saling melengkapi.</p>
+            </div>
+            <div class="hero-gallery">
+                <div class="polaroid">
+                    <img src="source/images/one.jpg" alt="Foto Utama">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Galeri Momen (Background: #845F5C) -->
+    <section class="memories-block" id="memories">
+        <div class="memories-container">
+            <h2>Galeri Favorit</h2>
+            <p>galeri ini akan kita isi dengan momen momen indah yang akan datang.</p>
+
+            <div class="memories-grid">
+                <div class="memory-card">
+                    <img src="source/images/IMG-20260813-WA0048.jpg" alt="Foto 1">
+                    <h4>fotbar pertama kita</h4>
+                </div>
+                <div class="memory-card">
+                    <img src="source/images/1786940501049.jpg" alt="Foto 2">
+                    <h4>Foto favoritku</h4>
+                </div>
+                <div class="memory-card">
+                    <img src="source/images/comingsoon.jpg" alt="Foto 3">
+                    <h4></h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Background: #F2D8D5) -->
+    <footer id="notes">
+        <div class="footer-quote">
+            "terimakasih telah hadir dalam hidupku, kamu adalah anugerah terindah yang pernah aku miliki."
+        </div>
+        <div class="footer-credits">
+            Dibuat dengan ❤️ khusus untukmu
+        </div>
+    </footer>
+
+</body>
+</html>
